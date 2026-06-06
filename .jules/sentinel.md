@@ -1,0 +1,4 @@
+## 2025-02-20 - Insecure Deserialization in np.load
+**Vulnerability:** `np.load()` was called without `allow_pickle=False` when reading legacy cached `.npz` files in `malariagen_data/anoph/base.py`.
+**Learning:** `np.load()` defaults to `allow_pickle=True` in older versions of NumPy, or its explicit declaration is highly recommended to avoid accidental loading of pickled objects, which can lead to arbitrary code execution if a cache file is maliciously crafted or tampered with.
+**Prevention:** Always pass `allow_pickle=False` when using `numpy.load()` unless pickling is strictly required and the source is trusted.
