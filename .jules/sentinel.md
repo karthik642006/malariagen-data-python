@@ -1,0 +1,4 @@
+## 2024-05-18 - Code Injection in pandas DataFrame.query() via f-strings
+**Vulnerability:** Code injection vulnerability caused by using f-strings to format queries in pandas `DataFrame.query()`. The standard pandas `query()` engine evaluates the expression string, which can allow an attacker to execute arbitrary code if user input is passed unsanitized within an f-string.
+**Learning:** This occurred because developers naturally used f-strings to pass variables into the query string, which passes the values directly to the python evaluation engine underlying `query(engine='python')` (which is used here due to extension arrays).
+**Prevention:** Avoid string interpolation inside `.query()`. Instead, use safe variable binding (`df.query("col == @val")`), or prefer standard boolean indexing (`df.loc[df["col"] == val]`) to completely bypass expression evaluation when feasible.
