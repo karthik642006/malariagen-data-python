@@ -1,0 +1,5 @@
+## 2024-05-24 - CRITICAL Code Injection in pandas DataFrame query()
+
+**Vulnerability:** Several places in the codebase use Python f-strings inside `pandas.DataFrame.query()` expressions (e.g., `df.query(f"ID == '{region}'")`).
+**Learning:** Because `malariagen-data-python` explicitly sets `engine='python'` in its pandas evaluate/query calls to support extension types, using f-strings to inject user-provided input directly into the query string creates a severe code injection vulnerability. The 'python' engine effectively uses standard Python `eval()`, meaning an attacker could craft inputs (like `region="'; __import__('os').system('malicious command') # "`) to execute arbitrary code within the application context.
+**Prevention:** NEVER use f-strings or string concatenation to build pandas `query()` expressions, especially when `engine='python'` is involved. Always use safe variable binding (`@var`) or standard boolean indexing (e.g., `df.loc[df["col"] == val]`). Boolean indexing is preferred as it avoids the evaluation context complexities altogether.
