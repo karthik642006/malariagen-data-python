@@ -1661,7 +1661,7 @@ class AnophelesSampleMetadata(AnophelesBase):
             self._cache_cohorts[cache_key] = df_cohorts
 
         if query is not None:
-            df_cohorts = df_cohorts.query(query)
+            df_cohorts = df_cohorts.query(query, local_dict={}, global_dict={})
             df_cohorts = df_cohorts.reset_index(drop=True)
 
         return df_cohorts.copy()
@@ -1879,7 +1879,7 @@ def _locate_cohorts(*, cohorts, data, min_cohort_size):
 
         for coh, query in cohorts.items():
             try:
-                loc_coh = data.eval(query).values
+                loc_coh = data.eval(query, local_dict={}, global_dict={}).values
             except (KeyError, NameError, SyntaxError, TypeError, AttributeError) as e:
                 raise ValueError(
                     f"Invalid query for cohort {coh!r}: {query!r}. Error: {e}"
