@@ -1,0 +1,4 @@
+## 2025-02-13 - Prevent Pandas Query Injection
+**Vulnerability:** Found multiple instances of `pandas.DataFrame.query()` constructed with f-strings or string concatenation (e.g., `df.query(f"col == '{val}'")`).
+**Learning:** Using Python f-strings inside `pandas.DataFrame.query()` exposes the application to severe code injection vulnerabilities. Since this codebase defaults to `engine='python'` in its evaluations, any unsanitized user input in the query string is evaluated directly by Python's internal `eval()`, creating a critical Remote Code Execution (RCE) risk. Setting `engine='python'` does not mitigate this risk.
+**Prevention:** Never use string formatting or f-strings to build `.query()` or `.eval()` expressions. Instead, use standard pandas boolean indexing (e.g., `df.loc[df["col"] == val]`) or use safe `@` variable binding in `.query()` expressions combined with explicitly restricted evaluation contexts.
