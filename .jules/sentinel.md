@@ -1,0 +1,4 @@
+## 2025-02-14 - Fix pandas query injection vulnerabilities
+**Vulnerability:** Code injection via f-strings in `pandas.DataFrame.query()`. Multiple files (`util.py`, `genome_features.py`, `karyotype.py`, `frq_base.py`) used unparameterized string interpolation (e.g., `df.query(f"ID == '{region}'")`). With pandas potentially using the python engine, malicious string values (like `"A' or ID == 'B"`) could alter query logic.
+**Learning:** `pandas.DataFrame.query()` with string formatting does not safely escape input. If the engine defaults or falls back to 'python', it executes python code, which introduces severe injection vulnerabilities similar to SQL injection.
+**Prevention:** Never use string interpolation (f-strings) inside `.query()`. Always use standard boolean array indexing (e.g., `df.loc[df["col"] == val]`) or explicit variable binding (e.g., `df.query("col == @val")`).
