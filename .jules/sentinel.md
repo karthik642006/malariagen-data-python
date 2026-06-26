@@ -1,0 +1,4 @@
+## 2024-05-24 - [HIGH] Fix Pandas query injection via f-strings
+**Vulnerability:** The codebase was using `f-strings` inside pandas `DataFrame.query()` (e.g. `df.query(f"contig == '{contig}'")`), introducing a potential injection vulnerability if `contig` (or other parameters) are controlled by an attacker. The injection allows manipulating the query conditions or causing unexpected errors if the input contains unescaped characters or exploits internal pandas evaluation.
+**Learning:** Using `f-strings` or `.format()` inside `DataFrame.query()` bypasses pandas variable bindings and creates vulnerable code paths when handling untrusted inputs.
+**Prevention:** Avoid string interpolation inside `.query()`. Instead, use direct boolean indexing (e.g. `df.loc[df["contig"] == contig]`) or use proper parameter binding using the `@` symbol (e.g. `df.query("contig == @contig")`), though direct boolean indexing is safer and sometimes more performant.
