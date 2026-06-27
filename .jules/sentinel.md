@@ -1,0 +1,4 @@
+## 2024-05-24 - Pandas query() F-String Interpolation Injection
+**Vulnerability:** Widespread use of `df.query(f"col == '{variable}'")` allows Python code evaluation via Pandas numexpr/eval backend. If `variable` contains a malicious payload with unescaped quotes or Python injection syntax, arbitrary Python code could be executed or application logic manipulated.
+**Learning:** Pandas `query()` and `eval()` methods evaluate strings. Passing user-controlled variables through f-strings instead of safe bindings (`@variable`) or using standard boolean indexing (`df.loc[...]`) introduces critical injection vulnerabilities comparable to SQL injection.
+**Prevention:** Always use safe boolean array indexing (e.g., `df.loc[df['col'] == val]`) or secure `@` variable bindings combined with restricted local/global dictionaries when executing queries on Pandas dataframes. Avoid string interpolation (`f"..."`) inside query statements entirely.
